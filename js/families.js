@@ -23,7 +23,7 @@ window.WAR_FAMILIES = {
     { value: '3,748명', label: '화상 상봉 참가자 (557가족, 7차례)' },
     { value: '2018. 8.', label: '마지막 대면 상봉 (제21차 금강산) — 이후 중단' }
   ],
-  notes: '상봉 실적은 2000년 이후 정부 차원 누계입니다.',
+  notes: '<br>상봉 실적은 2000년 이후 정부 차원 누계입니다.<br>',
   sources: [
     { title: '메디팜헬스뉴스 (2026. 11. 9., 통일부 10월 말 통계)', url: 'https://www.medipharmhealth.co.kr/news/article.html?no=121131' },
     { title: '신아일보 [2026 국감] 이산가족 생존자 3명 중 2명 80세 이상 (2026. 9. 22.)', url: 'https://www.shinailbo.co.kr/news/articleView.html?idxno=5065045' },

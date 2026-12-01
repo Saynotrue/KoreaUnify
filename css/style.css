@@ -28,6 +28,19 @@
   --sans: 'Noto Sans KR', system-ui, -apple-system, sans-serif;
 }
 
+/* 북한 글꼴 KP 붓글(© Pyongyang Informatics Centre) — 첫 화면 '6·25 전쟁'에 쓰는 글자만 잘라 낸 파일 */
+@font-face {
+  font-family: 'KP PusKul';
+  src: url('../fonts/kp-puskum-subset.woff2') format('woff2');
+  font-display: swap;
+}
+/* 서울남산체 EB(© 서울특별시) — 첫 화면 '1,129일의 기록'에 쓰는 글자만 잘라 낸 파일 */
+@font-face {
+  font-family: 'Seoul Namsan';
+  src: url('../fonts/seoul-namsan-eb-subset.woff2') format('woff2');
+  font-display: swap;
+}
+
 * { box-sizing: border-box; }
 /* hidden 속성이 붙은 요소는 다른 display 규칙이 있어도 반드시 숨김
    (예: .map-status는 display:grid라서 hidden이 무시되고, 투명한 상자가 지도를 덮어 클릭을 막았음) */
@@ -116,6 +129,10 @@ h1, h2 { font-family: var(--serif); line-height: 1.3; margin: 0; }
   line-height: 1.2; margin: 0; color: #fff;
 }
 .hero .h1-south { margin-bottom: 1.2rem; }
+/* 38선 위(북)는 북한 붓글씨 글꼴 'KP 붓글'(평양정보쎈터),
+   아래(남)는 서울시 공식 서체 서울남산체(EB)로 대비 */
+.hero .h1-north { font-family: 'KP PusKul', var(--sans); font-weight: 400; letter-spacing: -.06em; }
+.hero .h1-south { font-family: 'Seoul Namsan', var(--sans); font-weight: 400; letter-spacing: -.01em; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
@@ -126,6 +143,29 @@ h1, h2 { font-family: var(--serif); line-height: 1.3; margin: 0; }
 .hero-south .hero-inner > :nth-child(1) { animation-delay: .15s; }
 .hero-south .hero-inner > :nth-child(2) { animation-delay: .35s; }
 .hero-south .hero-inner > :nth-child(3) { animation-delay: .7s; }
+/* 제목 두 줄은 떠오르기 대신 js/hero-title.js의 붓글씨·타이핑으로 등장. 소개 문장은 타이핑이 거의 끝날 때 */
+.hero h1, .hero .h1-south { opacity: 1; animation: none; }
+.hero-south .hero-inner > .lead { animation-delay: 3.4s; }
+.hero-south .hero-inner > .scroll-cue { animation-delay: 4s; }
+/* 붓글씨: js/hero-title.js가 글자를 SVG로 바꿔, 획 순서대로 붓이 지나간 자리만 드러냄 (글자 기준선은 위에서 833/1000) */
+.brush-svg { display: inline-block; height: 1em; vertical-align: -.167em; overflow: visible; }
+.brush-stroke {
+  fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0;
+}
+.brush-fill { fill: currentColor; opacity: 0; }
+/* 타이핑: 최종 글자를 투명하게 깔아 자리를 잡고, 그 위에 친 글자를 왼쪽부터 채움 */
+.type-box { position: relative; display: inline-block; }
+.type-ghost { visibility: hidden; }
+.type-live { position: absolute; left: 0; top: 0; white-space: pre; }
+.type-caret {
+  display: inline-block; width: .06em; height: .9em; margin-left: .06em; vertical-align: -.08em;
+  background: currentColor; opacity: 0;
+}
+.type-on .type-caret { animation: caret-blink 1s steps(1) infinite; }
+.type-done .type-caret { animation: caret-out .6s ease forwards; }
+@keyframes caret-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes caret-out { from { opacity: 1; } to { opacity: 0; } }
 .hero-line {
   position: absolute; left: 0; right: 0; top: 50%; z-index: 2;
   width: 100%; height: 40px; transform: translateY(-50%);
