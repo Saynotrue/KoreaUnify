@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6·25 전쟁, 1,129일</title>
+  <meta name="description" content="1950년 6월 25일부터 1953년 7월 27일 정전까지, 한반도 전선의 움직임을 지도로 따라갑니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap"
+    rel="stylesheet">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/page-transition.js"></script>
+</head>
+
+<body>
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a class="brand" href="./"><i class="brand-mark" aria-hidden="true"></i>6·25 전쟁 1,129일</a>
+    <ul>
+      <li><a href="./" aria-current="page">전쟁 기록</a></li>
+      <li><a href="families.html">이산가족</a></li>
+    </ul>
+  </nav>
+
+  <!-- 1. 인트로 -->
+  <header class="hero">
+    <div class="hero-half hero-north">
+      <div class="hero-inner">
+        <p class="eyebrow">1950. 6. 25. — 1953. 7. 27.</p>
+        <h1><span class="h1-north">6·25 전쟁,</span><span class="visually-hidden"> 1,129일의 기록</span></h1>
+      </div>
+    </div>
+    <div class="hero-half hero-south">
+      <div class="hero-inner">
+        <p class="h1-south" aria-hidden="true">1,129일의 기록</p>
+        <p class="lead">38선에서 낙동강까지, 다시 압록강까지.<br>한반도를 오르내린 전선의 움직임을 지도로 따라가 봅니다.</p>
+        <a class="scroll-cue" href="#story"><span>스크롤해서 시작하기</span><i aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <svg class="hero-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="20" x2="1000" y2="20" />
+    </svg>
+    <p class="hero-line-label" aria-hidden="true">북위 38도선</p>
+  </header>
+  <div class="hero-fade" aria-hidden="true"></div>
+
+  <!-- 2. 스크롤 지도 -->
+  <main id="story" class="story">
+    <div class="map-wrap">
+      <div class="map-sticky">
+        <div id="map-date" class="map-date" aria-live="polite"></div>
+        <ul class="legend">
+          <li><i class="sw nk"></i>북한군·중국군 점령 지역</li>
+          <li><i class="sw un"></i>국군·유엔군 지역</li>
+          <li><i class="sw ar nk"></i>북한군·중국군 공세</li>
+          <li><i class="sw ar un"></i>국군·유엔군 공세</li>
+        </ul>
+        <svg id="map" viewBox="0 0 600 800" role="img" aria-label="한반도 전황 지도"></svg>
+        <p id="map-status" class="map-status" hidden></p>
+        <nav id="timeline" class="timeline" aria-label="전쟁 단계"></nav>
+      </div>
+    </div>
+    <div id="steps" class="steps"></div>
+  </main>
+
+  <!-- 3. 마무리 -->
+  <section class="outro">
+    <div class="outro-inner">
+      <p class="eyebrow">그리고 지금</p>
+      <h2>전쟁은 멈췄지만,<br>끝나지 않았습니다</h2>
+      <p class="lead">1953년의 정전협정은 전쟁을 끝내는 평화협정이 아니라 싸움을 멈추는 약속이었습니다.
+        한반도는 지금도 법적으로 ‘정전 상태’에 있습니다.</p>
+      <div class="stats">
+        <div class="stat"><strong data-count="1129">0</strong><span>일</span>
+          <p>전쟁 기간</p>
+        </div>
+        <div class="stat"><strong data-count="137899">0</strong><span>명</span>
+          <p>국군 사망자</p>
+        </div>
+        <div class="stat"><strong data-count="22">0</strong><span>개국</span>
+          <p>유엔 참전국<br>(전투병 16 · 의료지원 6)</p>
+        </div>
+        <div class="stat"><strong data-count-since="1953">0</strong><span>년</span>
+          <p>정전 이후 흐른 시간</p>
+        </div>
+      </div>
+      <p class="source">수치는 국방부 군사편찬연구소, 국가보훈부 등의 공개 자료를 따랐습니다.
+        지도의 전선은 주요 시점의 대략적인 위치를 단순화해 그린 것입니다.</p>
+    </div>
+  </section>
+
+  <!-- 4. 퀴즈 -->
+  <section class="quiz" id="quiz">
+    <div class="quiz-inner">
+      <p class="eyebrow">마무리 퀴즈</p>
+      <h2>얼마나 기억하나요?</h2>
+      <div id="quiz-body"></div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/losses.js"></script>
+  <script src="js/witness.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+
+</html>

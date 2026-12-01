@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이산가족 · 6·25 전쟁</title>
+  <meta name="description" content="6·25 전쟁이 남긴 이별, 이산가족 상봉 신청자와 생존자 현황을 살펴봅니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/page-transition.js"></script>
+</head>
+<body class="page-families">
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a class="brand" href="./"><i class="brand-mark" aria-hidden="true"></i>6·25 전쟁 1,129일</a>
+    <ul>
+      <li><a href="./">전쟁 기록</a></li>
+      <li><a href="families.html" aria-current="page">이산가족</a></li>
+    </ul>
+  </nav>
+
+  <main class="families-page" id="families">
+    <!-- 1. 소개 -->
+    <section class="fam-section fam-intro reveal">
+      <div class="families-inner">
+        <p class="eyebrow">끝나지 않은 이별</p>
+        <h1>총성은 멎었지만,<br>가족은 아직 만나지 못했습니다</h1>
+        <p class="lead">전쟁은 수많은 가족을 남과 북으로 갈라놓았습니다.
+          70여 년이 지난 지금도 많은 이들이 가족의 생사조차 모른 채 기다리고 있습니다.</p>
+        <a class="fam-cue" href="#fam-map"><span>사연 지도 보기</span><i aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <!-- 2. 지역별 사례 지도 -->
+    <section class="fam-section fam-cases reveal" id="fam-map">
+      <div class="cases-head">
+        <p class="eyebrow">지역별 사연</p>
+        <p class="cases-lead">지도의 점을 눌러 그곳에서 헤어진 가족들의 이야기를 읽어 보세요.</p>
+      </div>
+      <div class="cases-stage">
+        <svg id="cases-map" role="img" aria-label="이산가족 사례 지도. 점을 누르면 그 지역의 이야기가 나옵니다."></svg>
+        <p class="cases-hint" id="cases-hint">지도 위의 점을 눌러 보세요</p>
+        <p id="cases-status" class="map-status" hidden></p>
+        <aside id="case-panel" class="case-panel" aria-live="polite" hidden></aside>
+      </div>
+    </section>
+
+    <!-- 3. 통계 -->
+    <section class="fam-section families fam-stats reveal">
+      <div class="families-inner">
+        <p class="eyebrow">숫자로 본 이산가족</p>
+        <h2>신청자 10명 중 7명은 이미 세상을 떠났습니다</h2>
+        <div id="fam-numbers"></div>
+        <div class="fam-split">
+          <div id="fam-ages"></div>
+          <div class="fam-reunion-col">
+            <h3>멈춰 버린 상봉</h3>
+            <div id="fam-reunions"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 지금 할 수 있는 일 -->
+    <section class="fam-section families fam-actions reveal">
+      <div class="families-inner">
+        <p class="eyebrow">지금 할 수 있는 일</p>
+        <h2>기다림이 잊히지 않도록</h2>
+        <div class="act-groups">
+          <div>
+            <h3>이산가족이라면</h3>
+            <ul class="act-list">
+          <li><a class="act-card" href="https://reunion.unikorea.go.kr/reuni/home/cms/page/uf_info/view.do?mid=SM00000118" target="_blank" rel="noopener">
+            <strong>이산가족찾기 신청</strong><span>이산가족 1세대 본인이나 가족이 신청할 수 있고, 전쟁 중·전쟁 뒤 납북된 사람의 가족도 신청할 수 있습니다. 누리집에서 온라인으로 하거나 대한적십자사·시도·통일부 창구에서 신청합니다.</span><small>통일부 남북이산가족찾기 ↗</small></a></li>
+          <li><a class="act-card" href="https://www.korea.kr/news/policyNewsView.do?newsId=148942605" target="_blank" rel="noopener">
+            <strong>영상편지 남기기</strong><span>자기소개, 헤어진 경위, 가족과의 추억, 북쪽 가족에게 보내는 말을 5분 안팎의 영상으로 남기는 통일부 사업입니다. 남북관계가 나아지면 북쪽 가족에게 전하는 것이 목표입니다.</span><small>정책브리핑 (2025. 4.) ↗</small></a></li>
+          <li><a class="act-card" href="https://reunion.unikorea.go.kr/reuni/cmm/login_product.do?mid=SM00000125" target="_blank" rel="noopener">
+            <strong>유전자 검사 신청</strong><span>이산가족찾기 신청인은 남북이산가족찾기 누리집의 ‘영상편지/유전자 정보 신청’ 메뉴에서 유전자 검사를 신청할 수 있습니다. 2014년부터 이어진 통일부 사업입니다.</span><small>통일부 남북이산가족찾기 ↗</small></a></li>
+          <li><a class="act-card" href="https://reunion.unikorea.go.kr/reuni/home/brd/bbsatcl/news/view.do?id=5935&mid=SM00000138" target="_blank" rel="noopener">
+            <strong>생애기록물 기증</strong><span>편지·사진·영상·일기·유품 같은 이산가족 관련 기록을 기증하면 통일부가 디지털로 보존합니다.</span><small>통일부 공지 (2026. 9.) ↗</small></a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>누구나</h3>
+            <ul class="act-list">
+          <li><a class="act-card" href="https://www.law.go.kr/법령/남북이산가족생사확인및교류촉진에관한법률" target="_blank" rel="noopener">
+            <strong>이산가족의 날 기억하기</strong><span>법에 따라 매년 추석 전전날(음력 8월 13일)은 ‘이산가족의 날’입니다.</span><small>국가법령정보센터 ↗</small></a></li>
+          <li><a class="act-card" href="https://reunion.unikorea.go.kr/reuni/home/vle/vletter/promote/list_vle.do?mid=SM00000127" target="_blank" rel="noopener">
+            <strong>영상편지 함께 보기</strong><span>이산가족이 공개에 동의한 영상편지를 누구나 볼 수 있습니다.</span><small>통일부 남북이산가족찾기 ↗</small></a></li>
+          <li><a class="act-card" href="https://reunion.unikorea.go.kr/reuni/home/museum/view.do?gubn=A&mid=SM00000261" target="_blank" rel="noopener">
+            <strong>디지털박물관 둘러보기</strong><span>이산가족의 손편지 컬렉션, 기록관, 연표를 온라인으로 볼 수 있습니다.</span><small>통일부 남북이산가족찾기 ↗</small></a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="source">2026년 12월 1일에 통일부·국가법령정보센터 누리집에서 확인한 내용입니다. 사업별 신청 기간과 대상은 바뀔 수 있으니 각 누리집에서 확인하세요.</p>
+      </div>
+    </section>
+  </main>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="js/families.js"></script>
+  <script src="js/family-cases.js"></script>
+  <script src="js/families-map.js"></script>
+  <script src="js/families-page.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

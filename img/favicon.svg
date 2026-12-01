@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 위 빨강(북) · 아래 파랑(남) · 가운데 흰 38선 — 메뉴바 로고와 같은 표식 -->
+  <defs>
+    <clipPath id="r"><rect x="4" y="4" width="56" height="56" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect x="4" y="4" width="56" height="28" fill="#b5402c"/>
+    <rect x="4" y="32" width="56" height="28" fill="#24578c"/>
+    <rect x="4" y="29.5" width="56" height="5" fill="#ffffff"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "name": "korean-war-scrollytelling",
+  "version": "1.0.0",
+  "private": true,
+  "description": "6·25 전쟁 전황 지도 스크롤텔링 페이지",
+  "scripts": {
+    "dev": "npx --yes vite@5.4.10 --port 8000 --open",
+    "start": "npx --yes serve@14.2.4 -l 8000 ."
+  }
+}
