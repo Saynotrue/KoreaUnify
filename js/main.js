@@ -247,7 +247,7 @@
       ? `<span class="witness-src">출처: <a href="${w.source.url}" target="_blank" rel="noopener">${w.source.title}</a></span>` : '';
     const fig = `
       <figure class="witness">
-        <blockquote>${w.quote}</blockquote>
+        <blockquote>${w.quote.replace(/\n/g, '<br>')}</blockquote>
         <figcaption><span class="witness-who">— ${w.who}${w.translated ? ' (번역)' : ''}</span>${src}</figcaption>
       </figure>`;
     // 모바일: 카드가 지도 아래 남은 공간에 들어가도록 증언은 접어 두고 눌러서 펼침
@@ -267,39 +267,56 @@
     const d = L && L.stages && L.stages.find(x => x.index === i);
     if (!d) return '';
     const fmt = n => n.toLocaleString('ko-KR');
+    const fmtDate = iso => { const [y, m, dd] = String(iso).split('-'); return dd ? `${y}. ${+m}. ${+dd}.` : m ? `${y}. ${+m}.` : y; };
+    // 칸 값: 숫자(예전 형식) 또는 { value, asOf, metric, unitNote, approx } (새 형식)
+    const cell = (key, f) => {
+      const raw = d[key] && d[key][f];
+      if (raw == null) return null;
+      const c = typeof raw === 'number' ? { value: raw } : raw;
+      if (c.value == null) return null;
+      if (!c.metric && d.metric && d.metric[f]) c.metric = d.metric[f];
+      return c;
+    };
+    // 자료가 있는 줄만 보여 줌. 한쪽이 통째로 비면 '—' 한 줄
     const side = (key, title) => {
-      const allNa = LOSS_ROWS[key].every(([f]) => !d[key] || d[key][f] == null);
+      const rows = LOSS_ROWS[key].filter(([f]) => cell(key, f));
       return `
-      <div class="loss-side ${key === 'north' ? 'nk' : 'un'}${allNa ? ' all-na' : ''}">
+      <div class="loss-side ${key === 'north' ? 'nk' : 'un'}">
         <h3>${title}</h3>
-        <p class="side-na">집계 없음</p>
-        <dl>${LOSS_ROWS[key].map(([f, label]) => {
-          const v = d[key] && d[key][f];
-          const deaths = d.metric && d.metric[f] === 'deaths';
-          const name = (d.labels && d.labels[f]) || label;
-          return `<div${v == null ? ' class="is-na"' : ''}><dt>${name}</dt><dd>${v == null
-            ? '<span class="na">집계 없음</span>'
-            : `${fmt(v)}<small>명${deaths ? ' (사망)' : ''}</small>`}</dd></div>`;
+        ${rows.length ? '' : '<p class="side-empty" title="이 시점까지의 누계를 밝힌 자료를 찾지 못했습니다">—</p>'}
+        <dl>${rows.map(([f, label]) => {
+          const c = cell(key, f);
+          const name = (d.labels && d.labels[f]) || (c.unitNote === '미군만' ? '미군' : label);
+          // 단계 날짜와 다른 시점의 누계면 기준일을 작게 붙임
+          const when = c.asOf && c.asOf !== d.asOf ? `<em class="asof">${fmtDate(c.asOf)} 기준</em>` : '';
+          return `<div><dt>${name}</dt><dd>${c.approx ? '약 ' : ''}${fmt(c.value)}<small>명${c.metric === 'deaths' ? ' (사망)' : ''}</small>${when}</dd></div>`;
         }).join('')}</dl>
       </div>`;
     };
-    const any = [...LOSS_ROWS.north.map(([f]) => d.north && d.north[f]), ...LOSS_ROWS.south.map(([f]) => d.south && d.south[f])]
-      .some(v => v != null);
-    const src = (d.sources || []).map(x => `<a href="${x.url}" target="_blank" rel="noopener">${x.title}</a>`).join(' · ');
+    const any = ['north', 'south'].some(k => LOSS_ROWS[k].some(([f]) => cell(k, f)));
+    const srcs = [...(d.sources || [])];
+    const seen = new Set(srcs.map(x => x.url));
+    ['north', 'south'].forEach(k => LOSS_ROWS[k].forEach(([f]) => {
+      const c = cell(k, f);
+      if (c && c.source && c.source.url && !seen.has(c.source.url)) { seen.add(c.source.url); srcs.push(c.source); }
+    }));
+    const notes = [d.note, ...['north', 'south'].flatMap(k => LOSS_ROWS[k].map(([f]) => { const c = cell(k, f); return c && c.note; }))].filter(Boolean);
+    const src = srcs.map(x => `<a href="${x.url}" target="_blank" rel="noopener">${x.title}</a>`).join(' · ');
     return `
       <aside class="losses" aria-label="${s.date} 기준 누적 인명 피해">
         <p class="loss-head"><span>누적 인명 피해 · ${s.date} 기준</span>${d.approx ? '<em>추정치</em>' : ''}</p>
         ${any
           ? `<div class="loss-grid">${side('north', '북측')}${side('south', '남측')}</div>`
-          : '<p class="loss-empty">이 시점까지 집계된 피해 자료가 없습니다.</p>'}
-        ${d.note || src ? `
+          : '<p class="loss-empty">개전 당일이라 아직 집계된 피해가 없습니다.</p>'}
+        ${notes.length || src ? `
         <details class="loss-more"${window.matchMedia('(max-width: 860px)').matches ? '' : ' open'}>
           <summary>설명 · 출처</summary>
-          ${d.note ? `<p class="loss-note">${d.note}</p>` : ''}
+          ${notes.map(n => `<p class="loss-note">${n}</p>`).join('')}
           ${src ? `<p class="loss-src">출처: ${src}</p>` : ''}
         </details>` : ''}
       </aside>`;
   }
+
 
   let io;
   function setupObserver() {

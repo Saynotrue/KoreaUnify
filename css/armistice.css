@@ -1,0 +1,244 @@
+/* ---------- 정전 이후 연표 페이지 ---------- */
+/* 이 페이지는 긴 연표를 자유롭게 스크롤하도록 스냅을 끔 */
+html { scroll-snap-type: none !important; }
+.page-armistice {
+  background: var(--ink); color: #f3eee4;
+  --t-agreement: #2f6b5a;
+  --t-exchange: #24578c;
+  --t-reunion: #b0741a;
+  --t-conflict: #b5402c;
+}
+.t-agreement { --c: var(--t-agreement); }
+.t-exchange { --c: var(--t-exchange); }
+.t-reunion { --c: var(--t-reunion); }
+.t-conflict { --c: var(--t-conflict); }
+
+.ar-inner { width: 100%; max-width: 1100px; margin: 0 auto; }
+
+/* 1) 소개: 어두운 바탕 + 한눈에 보는 띠 */
+.ar-intro {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center;
+  padding: calc(var(--nav-h) + 6vh) 16px 8vh;
+  background: var(--ink); color: #f3eee4;
+}
+.ar-intro .eyebrow { color: #a59d90; }
+.ar-intro h1 { font-size: clamp(2rem, 5.4vw, 3.6rem); margin-bottom: 1.4rem; }
+.ar-intro h1 span { color: #e3b267; }
+.ar-intro .lead { color: #d6cfc2; max-width: 760px; margin: 0; }
+.ar-intro > .ar-inner > * { animation: ar-rise .8s cubic-bezier(.2,.7,.2,1) both; }
+.ar-intro > .ar-inner > :nth-child(2) { animation-delay: .1s; }
+.ar-intro > .ar-inner > :nth-child(3) { animation-delay: .2s; }
+.ar-intro > .ar-inner > :nth-child(4) { animation-delay: .35s; }
+.ar-intro > .ar-inner > :nth-child(5) { animation-delay: .5s; }
+@keyframes ar-rise { from { opacity: 0; transform: translateY(18px); } }
+
+.ar-overview { margin-top: 3.2rem; }
+.ov-track {
+  position: relative; height: 56px;
+  border-bottom: 1px solid rgba(243, 238, 228, .35);
+}
+.ov-tick {
+  position: absolute; bottom: -24px; transform: translateX(-50%);
+  font-size: .72rem; color: #8d8578; font-variant-numeric: tabular-nums;
+}
+.ov-tick::before { content: ''; position: absolute; left: 50%; top: -6px; width: 1px; height: 5px; background: rgba(243, 238, 228, .35); }
+.ov-dot {
+  position: absolute; bottom: 10px; width: 14px; height: 14px; margin-left: -7px;
+  border-radius: 50%; background: var(--c); border: 2px solid var(--ink);
+  animation: ov-pop .5s cubic-bezier(.34,1.56,.64,1) both;
+  animation-delay: calc(.5s + var(--i) * .04s);
+  transition: transform .2s ease;
+}
+/* 같은 해에 몰린 점이 겹치지 않도록 종류별로 높이를 조금씩 다르게 */
+.ov-dot.t-exchange { bottom: 24px; }
+.ov-dot.t-reunion { bottom: 38px; }
+.ov-dot.t-conflict { bottom: 10px; }
+.ov-dot.t-agreement { bottom: 24px; }
+.ov-dot:hover, .ov-dot:focus-visible { transform: scale(1.5); z-index: 2; outline: none; }
+@keyframes ov-pop { from { opacity: 0; transform: scale(0); } }
+.ov-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 40px 0 0; padding: 0; font-size: .82rem; color: #c9c1b3; }
+.ov-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+.ar-cue { color: #a59d90; margin-top: 2.6rem; }
+.ar-cue i { background: linear-gradient(#a59d90, transparent); }
+
+/* 2) 연표 */
+.ar-timeline { padding: 0 16px 14vh; background: var(--ink); }
+.ar-filter {
+  position: sticky; top: var(--nav-h); z-index: 5;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  margin: 0 -16px; padding: 14px 16px;
+  background: var(--ink);
+  border-bottom: 1px solid rgba(243, 238, 228, .14);
+}
+.ar-filter button {
+  font: inherit; font-size: .85rem; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 999px;
+  border: 1px solid rgba(243, 238, 228, .22); background: transparent; color: #e6dfd2;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.ar-filter button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); transition: background-color .2s ease; }
+.ar-filter button:hover { border-color: rgba(243, 238, 228, .55); }
+.ar-filter button[aria-pressed="true"] { background: var(--c, #f3eee4); border-color: var(--c, #f3eee4); color: #fff; }
+.ar-filter button[data-type="all"][aria-pressed="true"] { color: var(--ink); }
+.ar-filter button[aria-pressed="true"] i { background: #fff; }
+.ar-filter button:focus-visible { outline: 2px solid #f3eee4; outline-offset: 2px; }
+
+.ar-list {
+  position: relative; list-style: none;
+  max-width: 1000px; margin: 0 auto; padding: 8vh 0 0;
+}
+/* 가운데 선: 회색 바탕 위로 스크롤만큼 진한 선이 차오름 */
+.ar-spine { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: rgba(243, 238, 228, .14); }
+.ar-spine i { position: absolute; inset: 0; background: #e3b267; transform-origin: top; transform: scaleY(0); }
+
+.ar-decade { position: relative; text-align: center; margin: 5vh 0 3vh; }
+.ar-decade span {
+  position: relative; display: inline-block; padding: 4px 14px;
+  font-family: var(--serif); font-weight: 900; font-size: 1.15rem;
+  background: var(--ink); color: #f3eee4; border: 1px solid rgba(243, 238, 228, .3); border-radius: 999px;
+  opacity: 0; transform: scale(.85); transition: opacity .5s ease, transform .5s cubic-bezier(.34,1.56,.64,1);
+}
+.ar-decade.is-in span { opacity: 1; transform: none; }
+
+.ar-event { position: relative; display: flex; margin: 0 0 4.5vh; transition: opacity .35s ease, filter .35s ease; }
+.ar-event.side-l { justify-content: flex-start; }
+.ar-event.side-r { justify-content: flex-end; }
+.ar-dot {
+  position: absolute; left: 50%; top: 26px; width: 16px; height: 16px; margin-left: -8px;
+  border-radius: 50%; background: var(--c); border: 3px solid var(--ink);
+  box-shadow: 0 0 0 1px var(--c);
+  transform: scale(0); transition: transform .45s cubic-bezier(.34,1.56,.64,1) .1s;
+}
+.ar-event.is-in .ar-dot { transform: none; }
+/* 사건 카드: 이산가족 탭의 사연 카드처럼 깔끔한 둥근 사각형 */
+.ar-card {
+  position: relative; width: calc(50% - 40px);
+  padding: 24px 28px 20px;
+  background: var(--card); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 16px;
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .7);
+  opacity: 0; transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1), box-shadow .2s ease;
+}
+.ar-event.side-l .ar-card { transform: translateX(-36px); }
+.ar-event.side-r .ar-card { transform: translateX(36px); }
+.ar-event.is-in .ar-card { opacity: 1; transform: none; }
+/* 카드에서 가운데 선으로 이어지는 짧은 선 */
+.ar-event::before { content: ''; position: absolute; top: 33px; width: 40px; height: 1px; background: var(--c); opacity: .7; }
+.ar-event.side-l::before { left: calc(50% - 40px); }
+.ar-event.side-r::before { left: 50%; }
+
+.ar-meta { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: .82rem; color: var(--muted); }
+.ar-meta time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ar-tag { padding: 1px 8px; border-radius: 999px; font-size: .72rem; color: #fff; background: var(--c); }
+.ar-card h3 { font-family: var(--serif); font-size: 1.25rem; line-height: 1.4; margin: 0 0 6px; }
+.ar-card > p { margin: 0; font-size: .95rem; line-height: 1.7; color: #4a443b; }
+.ar-reunion-badge {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+  margin-top: 10px !important; padding: 8px 12px;
+  background: rgba(176, 116, 26, .12); border-left: 3px solid var(--t-reunion);
+  font-size: .88rem !important;
+}
+.ar-reunion-badge strong { color: #7d5212; }
+.ar-reunion-badge span { color: #4a443b; }
+.ar-src { margin-top: 10px !important; font-size: .74rem !important; color: var(--muted) !important; }
+.ar-src a { color: inherit; }
+
+/* 거르기: 고른 종류가 아니면 흐리게 */
+.ar-event.is-dim { opacity: .18; filter: grayscale(1); }
+/* 위쪽 띠에서 눌러 이동한 사건은 잠깐 반짝 */
+.ar-event.is-flash .ar-dot { animation: ar-flash 1.4s ease .4s; }
+@keyframes ar-flash { 0%, 100% { box-shadow: 0 0 0 1px var(--c); } 35% { box-shadow: 0 0 0 1px var(--c), 0 0 0 14px color-mix(in srgb, var(--c) 35%, transparent); } }
+
+/* 3) 상봉 막대그래프 */
+.ar-reunion { padding: 16vh 16px 14vh; background: var(--ink); }
+.ar-reunion .eyebrow { color: #a59d90; }
+.ar-reunion h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); margin: 0 0 2.6rem; }
+.rc-bars {
+  position: relative; display: flex; align-items: flex-end; gap: 3px;
+  height: 260px; padding-top: 28px; border-bottom: 1px solid rgba(243, 238, 228, .5);
+}
+.rc-col { position: relative; flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.rc-col i {
+  display: block; width: 100%; height: var(--h); min-height: 0;
+  background: var(--t-reunion); border-radius: 2px 2px 0 0;
+  transform: scaleY(0); transform-origin: bottom;
+  transition: transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.ar-chart.is-in .rc-col i { transform: none; }
+.rc-val {
+  position: absolute; bottom: calc(var(--h) + 4px);
+  font-size: .66rem; color: #a59d90; white-space: nowrap; font-variant-numeric: tabular-nums;
+  opacity: 0; transition: opacity .4s ease .7s;
+}
+.ar-chart.is-in .rc-val { opacity: 1; }
+.rc-year { position: absolute; bottom: -22px; transform: translateX(0); font-size: .7rem; font-variant-numeric: tabular-nums; }
+.rc-year.faint { color: #8d8578; }
+.rc-tip {
+  position: absolute; bottom: calc(var(--h) + 22px); left: 50%; transform: translateX(-50%);
+  z-index: 3; padding: 6px 10px; border-radius: 4px; background: #f3eee4; color: var(--ink);
+  font-size: .74rem; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s ease;
+}
+.rc-col:hover .rc-tip { opacity: 1; }
+.rc-col:hover i { filter: brightness(1.15); }
+/* 마지막 상봉 이후 빈 기간 */
+.rc-gap {
+  position: absolute; left: var(--from); right: 0; bottom: 0; top: 28px;
+  background: repeating-linear-gradient(135deg, rgba(243, 238, 228, .07) 0 6px, transparent 6px 12px);
+  border-left: 1px dashed #a59d90;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  pointer-events: none;
+}
+.rc-gap span { font-family: var(--serif); font-weight: 900; font-size: clamp(.9rem, 2vw, 1.15rem); color: #e0715c; padding: 0 6px; }
+.rc-note { margin: 34px 0 0; font-size: .85rem; color: #c9c1b3; }
+.ar-reunion .source { margin: 1.2rem 0 0; max-width: none; font-size: .72rem; color: #a59d90; }
+.ar-reunion .source a { color: inherit; }
+.ar-next {
+  display: inline-block; margin-top: 2.4rem; padding: 12px 22px;
+  border-radius: 999px; background: #f3eee4; color: var(--ink); text-decoration: none; font-weight: 700;
+  transition: transform .2s ease;
+}
+.ar-next:hover { transform: translateX(4px); }
+
+/* ---------- 모바일: 선을 왼쪽에 두고 카드는 한 줄로 ---------- */
+@media (max-width: 860px) {
+  .ov-tick { font-size: .62rem; }
+  .ov-dot { width: 11px; height: 11px; margin-left: -5.5px; }
+  .ar-filter { gap: 6px; padding: 10px 12px; }
+  .ar-filter button { padding: 5px 11px; font-size: .8rem; }
+  .ar-spine { left: 14px; }
+  .ar-decade { text-align: left; }
+  .ar-event, .ar-event.side-l, .ar-event.side-r { justify-content: flex-end; }
+  .ar-dot { left: 14px; top: 22px; }
+  .ar-card { width: calc(100% - 40px); padding: 20px 20px 16px; border-radius: 14px; }
+  .ar-event.side-l .ar-card, .ar-event.side-r .ar-card { transform: translateX(28px); }
+  .ar-event.is-in .ar-card { transform: none; }
+  .ar-event.side-l::before, .ar-event.side-r::before { left: 14px; width: 26px; top: 29px; }
+  .ar-card h3 { font-size: 1.1rem; }
+  .ar-card > p { font-size: .9rem; }
+  .rc-bars { height: 200px; gap: 1px; }
+  .rc-val { display: none; }
+  .rc-year { font-size: .58rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-intro > .ar-inner > *, .ov-dot { animation: none !important; }
+  .ar-card, .ar-dot, .ar-decade span, .rc-col i { transition: none !important; }
+}
+.rc-axis { margin: 0 0 6px; font-size: .8rem; color: #a59d90; }
+.rc-year { white-space: nowrap; }
+.rc-col:hover { cursor: default; }
+@media (max-width: 860px) { .rc-year { font-size: .56rem; } }
+/* 카드가 옆에서 들어오기 전 위치 때문에 화면이 가로로 넘치지 않도록 (clip은 sticky 거르기 줄을 망가뜨리지 않음) */
+.ar-intro, .ar-timeline, .ar-reunion { overflow-x: clip; }
+/* 줄 끝에 한두 글자만 남는 어색한 줄바꿈을 줄임 */
+.ar-card p, .ar-intro .lead, .rc-note, .ar-intro h1, .ar-reunion h2 { text-wrap: pretty; }
+/* 상봉 규모: 대면(진한 황토) 위에 화상(옅은 빗금) 쌓기 */
+.rc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; margin-bottom: 6px; }
+.rc-head .rc-axis { margin: 0; }
+.rc-legend { list-style: none; display: flex; gap: 16px; margin: 0; padding: 0; font-size: .8rem; color: #c9c1b3; }
+.rc-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border-radius: 2px; background: var(--t-reunion); }
+.rc-legend i.video, .rc-col i b { background: repeating-linear-gradient(135deg, #e3b267 0 3px, #b0741a 3px 6px); }
+.rc-col i { display: flex; flex-direction: column; }
+.rc-col i b { display: block; width: 100%; border-radius: 2px 2px 0 0; }

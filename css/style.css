@@ -1,4 +1,14 @@
 :root {
+  /* 옛 종이: 바탕색 + 종이 결(노이즈) + 얼룩 + 가장자리 바램 */
+  --old-paper: #efe3c6;
+  --old-ink: #2b2418;
+  --old-ink-soft: #4a3f2c;
+  --paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .38  0 0 0 0 .27  0 0 0 0 .12  0 0 0 .24 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  /* 헤진 가장자리: 울퉁불퉁하게 깎인 모양의 마스크 (카드마다 다른 모양 3가지) */
+  --torn-a: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'><filter id='r' x='-5%25' y='-5%25' width='110%25' height='110%25'><feTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='4' seed='3'/><feDisplacementMap in='SourceGraphic' scale='11'/></filter><rect x='7' y='7' width='386' height='386' rx='3' fill='white' filter='url(%23r)'/></svg>");
+  --torn-b: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'><filter id='r' x='-5%25' y='-5%25' width='110%25' height='110%25'><feTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='11'/><feDisplacementMap in='SourceGraphic' scale='10'/></filter><rect x='7' y='7' width='386' height='386' rx='3' fill='white' filter='url(%23r)'/></svg>");
+  --torn-c: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'><filter id='r' x='-5%25' y='-5%25' width='110%25' height='110%25'><feTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='4' seed='27'/><feDisplacementMap in='SourceGraphic' scale='12'/></filter><rect x='7' y='7' width='386' height='386' rx='3' fill='white' filter='url(%23r)'/></svg>");
+  --paper-fibers: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .33  0 0 0 0 .15  0 0 0 .10 0'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>");
   --nav-h: 52px;
   --paper: #f3eee4;
   --card: #fffdf8;
@@ -24,24 +34,21 @@
 [hidden] { display: none !important; }
 
 /* ---------- 상단 메뉴바 ----------
-   첫 화면 위에서는 투명 + 흰 글씨, 스크롤하면(.is-solid) 밝은 반투명 배경 + 진한 글씨 */
+   바로 아래 구역의 배경색을 따라감 (js/nav.js가 --nav-bg와 on-dark를 정함).
+   어두운 배경이면 .on-dark로 밝은 글씨 */
 .site-nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   height: var(--nav-h);
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 clamp(16px, 3.5vw, 40px);
-  color: #fff;
-  background: transparent;
-  border-bottom: 1px solid transparent;
-  transition: background .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease;
-}
-.site-nav.is-solid {
   color: var(--ink);
-  background: rgba(243, 238, 228, .86);
+  background: var(--nav-bg, rgba(243, 238, 228, .88));
   backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  border-bottom-color: rgba(31, 28, 24, .08);
+  border-bottom: 1px solid rgba(31, 28, 24, .08);
   box-shadow: 0 6px 20px -16px rgba(31, 28, 24, .5);
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease;
 }
+.site-nav.on-dark { color: #f6f1e7; border-bottom-color: rgba(255, 255, 255, .1); }
 .site-nav .brand {
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--serif); font-weight: 900; font-size: 1rem; letter-spacing: -.01em;
@@ -53,7 +60,7 @@
   background: linear-gradient(var(--nk) 0 calc(50% - .75px), #fff calc(50% - .75px) calc(50% + .75px), var(--un) calc(50% + .75px));
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .35);
 }
-.site-nav.is-solid .brand-mark { box-shadow: none; }
+.site-nav:not(.on-dark) .brand-mark { box-shadow: none; }
 .site-nav ul { list-style: none; display: flex; gap: clamp(14px, 2.4vw, 28px); margin: 0; padding: 0; }
 .site-nav ul a {
   position: relative; display: block; padding: 6px 0;
@@ -164,15 +171,37 @@ h1, h2 { font-family: var(--serif); line-height: 1.3; margin: 0; }
 .step:first-child { padding-top: 10vh; }
 .step:last-child { padding-bottom: 20vh; }
 .card {
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 14px;
-  padding: 28px 30px;
+  background-color: var(--old-paper);
+  background-image:
+    radial-gradient(ellipse at 88% 12%, rgba(150, 100, 30, .16), transparent 38%),   /* 얼룩 */
+    radial-gradient(ellipse at 10% 92%, rgba(130, 85, 25, .12), transparent 34%),
+    var(--paper-grain), var(--paper-fibers);
+  border: 0;
+  border-radius: 2px;
+  padding: 30px 32px;
   max-width: 460px;
-  box-shadow: 0 10px 30px -18px rgba(40, 30, 10, .35);
+  color: var(--old-ink);
+  box-shadow:
+    inset 0 0 50px rgba(120, 80, 20, .22),      /* 가장자리가 더 바랜 느낌 */
+    inset 0 0 0 1px rgba(120, 85, 35, .12),
+    0 1px 1px rgba(60, 40, 10, .15),
+    0 14px 28px -16px rgba(60, 40, 10, .55);
   opacity: .3;
-  transition: opacity .7s ease;
+  transition: opacity .7s ease, transform .7s ease;
 }
+/* 헤진 가장자리 */
+.card, .losses {
+  -webkit-mask: var(--torn-a) center / 100% 100% no-repeat;
+          mask: var(--torn-a) center / 100% 100% no-repeat;
+}
+.step:nth-child(3n+2) .card, .step:nth-child(3n) .losses { -webkit-mask-image: var(--torn-b); mask-image: var(--torn-b); }
+.step:nth-child(3n) .card, .step:nth-child(3n+1) .losses { -webkit-mask-image: var(--torn-c); mask-image: var(--torn-c); }
+/* 마스크 때문에 카드 자체 그림자가 잘리므로, 감싸는 상자에 모양을 따라가는 그림자를 줌 */
+.step-inner { filter: drop-shadow(0 10px 14px rgba(60, 40, 10, .28)) drop-shadow(0 1px 1px rgba(60, 40, 10, .18)); }
+/* 책상 위에 놓인 종이처럼 카드마다 아주 살짝 기울임 */
+.step:nth-child(odd) .card { transform: rotate(-.6deg); }
+.step:nth-child(even) .card { transform: rotate(.5deg); }
+.step.active .card { transform: rotate(0); }
 .step.active .card { opacity: 1; }
 /* 카드 전환: 카드가 활성화될 때마다 내용이 오른쪽에서 차례로 들어옴 (다시 돌아와도 재생) */
 .step.active .card > * { animation: card-in .6s cubic-bezier(.2,.7,.2,1) both; }
@@ -191,9 +220,13 @@ h1, h2 { font-family: var(--serif); line-height: 1.3; margin: 0; }
 
 /* ---------- 누적 인명 피해 ---------- */
 .losses {
-  background: rgba(255, 253, 248, .7);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
+  /* 피해 수치: 본문 종이 밑에 덧붙인 작은 메모지 */
+  background-color: #e8dabb;
+  background-image: var(--paper-grain), var(--paper-fibers);
+  border: 0;
+  border-radius: 2px;
+  color: var(--old-ink);
+  box-shadow: inset 0 0 30px rgba(120, 80, 20, .2), inset 0 0 0 1px rgba(120, 85, 35, .12), 0 10px 20px -14px rgba(60, 40, 10, .5);
   padding: 16px 20px 14px;
   font-size: .85rem;
   opacity: .3;
@@ -210,21 +243,24 @@ h1, h2 { font-family: var(--serif); line-height: 1.3; margin: 0; }
 .loss-side.nk h3 { color: var(--nk); }
 .loss-side.un h3 { color: var(--un); }
 .loss-side dl { margin: 0; }
-.loss-side dl > div { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0; border-bottom: 1px dashed var(--rule); }
+.loss-side dl > div { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0; border-bottom: 1px dashed rgba(120, 85, 35, .28); }
 .loss-side dl > div:last-child { border-bottom: 0; }
 .loss-side dt { color: var(--muted); }
 .loss-side dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 .loss-side dd small { font-weight: 400; color: var(--muted); margin-left: 2px; font-size: .75rem; }
-.loss-side dd .na { font-weight: 400; color: #a9a196; font-size: .78rem; }
+.loss-side dd .na { font-weight: 400; color: #85755a; font-size: .78rem; }   /* 누런 종이 위에서도 읽히는 갈색 */
+.loss-side dd { text-align: right; }
+.side-empty { margin: 4px 0 0; color: #85755a; }
+.loss-side dd .asof { display: block; font-style: normal; font-weight: 400; font-size: .68rem; color: #7a6a4f; line-height: 1.2; }
 .loss-empty { margin: 0; color: var(--muted); }
 .loss-note { margin: 10px 0 0; color: var(--muted); font-size: .75rem; line-height: 1.5; }
-.loss-src { margin: 6px 0 0; color: #a9a196; font-size: .7rem; line-height: 1.5; }
+.loss-src { margin: 6px 0 0; color: #7a6a4f; font-size: .7rem; line-height: 1.5; }
 .loss-src a { color: inherit; }
-.side-na { display: none; margin: 2px 0 0; color: #a9a196; font-size: .78rem; }
+.side-na { display: none; margin: 2px 0 0; color: #85755a; font-size: .78rem; }
 /* 데스크톱: 설명·출처는 항상 펼쳐 두고 접기 버튼은 숨김 */
 .loss-more > summary { display: none; }
 .card h2 { font-size: 1.45rem; margin: .2rem 0 .9rem; }
-.card p { margin: 0 0 .8rem; color: #39342c; }
+.card p { margin: 0 0 .8rem; color: var(--old-ink-soft); }
 .card p:last-child { margin-bottom: 0; }
 .kicker { font-size: .85rem; color: var(--muted) !important; display: flex; align-items: center; gap: 10px; }
 .kicker .num {
@@ -342,15 +378,15 @@ h1, h2 { font-family: var(--serif); line-height: 1.3; margin: 0; }
 .tl-dot:focus-visible { outline: 2px solid var(--un); outline-offset: 3px; }
 
 /* ---------- 증언 (카드 안) ---------- */
-.witness { margin: 1.1rem 0 0; padding: 12px 0 0 16px; border-left: 3px solid var(--rule); }
-.witness blockquote { margin: 0; font-family: var(--serif); font-size: 1rem; line-height: 1.7; color: var(--ink); }
+.witness { margin: 1.1rem 0 0; padding: 12px 0 0 16px; border-left: 3px solid rgba(120, 85, 35, .35); }
+.witness blockquote { margin: 0; font-family: var(--serif); font-size: 1rem; line-height: 1.7; color: var(--old-ink); }
 .witness blockquote::before { content: '“'; }
 .witness blockquote::after { content: '”'; }
 .witness figcaption { margin-top: 6px; font-size: .75rem; color: var(--muted); line-height: 1.5; }
 .witness figcaption a { color: inherit; }
 /* 말한 사람과 출처를 줄을 나눠 표시 */
 .witness-who, .witness-src { display: block; }
-.witness-src { margin-top: 2px; color: #a9a196; }
+.witness-src { margin-top: 2px; color: #7a6a4f; }   /* 누런 종이 위에서도 읽히도록 */
 .witness-more { margin-top: 1rem; }
 .witness-more > summary {
   cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px;
@@ -704,24 +740,31 @@ h1, h2 { font-family: var(--serif); line-height: 1.3; margin: 0; }
   /* 모바일: 본문 카드와 피해 박스를 한 장의 카드로 합침 */
   .step-inner {
     gap: 0;
-    background: var(--card); border: 1px solid var(--rule); border-radius: 14px;
-    box-shadow: 0 10px 30px -18px rgba(40, 30, 10, .35);
+    background-color: var(--old-paper);
+    background-image: radial-gradient(ellipse at 88% 10%, rgba(150, 100, 30, .14), transparent 40%), var(--paper-grain), var(--paper-fibers);
+    border: 0; border-radius: 2px;
+    box-shadow: inset 0 0 44px rgba(120, 80, 20, .22), inset 0 0 0 1px rgba(120, 85, 35, .12), 0 12px 26px -16px rgba(60, 40, 10, .55);
     opacity: .3; transition: opacity .7s ease;
   }
   .step.active .step-inner { opacity: 1; }
   .step-inner > .card, .step-inner > .losses {
-    background: none; border: 0; border-radius: 0; box-shadow: none; opacity: 1;
+    background: none; border: 0; border-radius: 0; box-shadow: none; opacity: 1; transform: none;
+    -webkit-mask: none; mask: none;
   }
+  .step-inner {
+    -webkit-mask: var(--torn-a) center / 100% 100% no-repeat; mask: var(--torn-a) center / 100% 100% no-repeat;
+    filter: none;
+  }
+  .step:nth-child(even) .step-inner { -webkit-mask-image: var(--torn-b); mask-image: var(--torn-b); }
+  .step { filter: drop-shadow(0 8px 12px rgba(60, 40, 10, .25)); }
   .step-inner > .card { padding-bottom: 14px; }
-  .step-inner > .losses { margin: 0 20px; padding: 12px 0 16px; border-top: 1px dashed var(--rule); }
+  .step-inner > .losses { margin: 0 20px; padding: 12px 0 16px; border-top: 1px dashed rgba(120, 85, 35, .35); }
   /* 피해 수치는 짧게 — 집계 없는 줄은 숨기고, 설명·출처는 접어 둠 */
   .losses { font-size: .8rem; }
   .loss-head { margin-bottom: 6px; font-size: .72rem; }
   .loss-grid { gap: 12px; }
   .loss-side h3 { margin-bottom: 2px; padding-bottom: 3px; font-size: .8rem; }
   .loss-side dl > div { padding: 2px 0; }
-  .loss-side dl > div.is-na { display: none; }
-  .loss-side.all-na .side-na { display: block; }
   .loss-more { margin-top: 6px; }
   .loss-more > summary { display: list-item; cursor: pointer; color: var(--muted); font-size: .72rem; }
   .card h2 { font-size: 1.2rem; }
@@ -792,4 +835,11 @@ html.pt-leaving body { opacity: 0; transition: opacity .2s ease; }
   .hero-inner > *, .hero-line-label { opacity: 1; }
   .hero-line line { transform: none; }
   .arrow-flow { display: none; }
+}
+
+/* 메뉴 탭이 3개라 좁은 화면에서 줄바꿈되지 않도록: 글자는 한 줄로, 아주 좁으면 브랜드 글자는 숨기고 마크만 */
+.site-nav .brand, .site-nav ul a { white-space: nowrap; }
+@media (max-width: 440px) {
+  .site-nav ul { gap: 16px; }
+  .site-nav .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
