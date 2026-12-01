@@ -837,9 +837,11 @@ html.pt-leaving body { opacity: 0; transition: opacity .2s ease; }
   .arrow-flow { display: none; }
 }
 
-/* 메뉴 탭이 3개라 좁은 화면에서 줄바꿈되지 않도록: 글자는 한 줄로, 아주 좁으면 브랜드 글자는 숨기고 마크만 */
+/* 메뉴 탭이 3개라 좁은 화면에서 줄바꿈되지 않도록: 글자는 한 줄로, 아주 좁으면(370px 이하) 사이트 이름은 숨기고 마크만 */
 .site-nav .brand, .site-nav ul a { white-space: nowrap; }
 @media (max-width: 440px) {
   .site-nav ul { gap: 16px; }
+}
+@media (max-width: 370px) {
   .site-nav .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
