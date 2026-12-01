@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>정전 이후 · 6·25 전쟁</title>
+  <meta name="description" content="1953년 정전협정 이후 남북이 대화와 충돌을 오간 70여 년, 그리고 이산가족 상봉의 흐름을 연표로 살펴봅니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap"
+    rel="stylesheet">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/armistice.css">
+  <script src="js/page-transition.js"></script>
+</head>
+
+<body class="page-armistice">
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a class="brand" href="./"><i class="brand-mark" aria-hidden="true"></i><span class="brand-text">6·25 전쟁
+        1,129일</span></a>
+    <ul>
+      <li><a href="./">전쟁 기록</a></li>
+      <li><a href="armistice.html" aria-current="page">정전 이후</a></li>
+      <li><a href="families.html">이산가족</a></li>
+    </ul>
+  </nav>
+
+  <main id="armistice">
+    <!-- 1. 소개 + 한눈에 보는 연표 -->
+    <section class="ar-intro">
+      <div class="ar-inner">
+        <p class="eyebrow">1953. 7. 27. 그 후</p>
+        <h1>정전 <span id="ar-years">73</span>년,<br>다가섰다 멀어지기를 되풀이한 시간</h1>
+        <p class="lead">정전협정으로 총성은 멈췄지만 전쟁이 공식적으로 끝난 것은 아닙니다.
+          <br>그 뒤 남과 북은 손을 맞잡았다가도 다시 등을 돌리기를 되풀이했고,
+          <br>헤어진 가족이 만날 수 있는지도 그 흐름에 따라 달라졌습니다.
+        </p>
+        <div class="ar-overview" id="ar-overview" aria-label="한눈에 보는 연표"></div>
+        <a class="fam-cue ar-cue" href="#ar-timeline"><span>연표 따라가기</span><i aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <!-- 2. 연표 -->
+    <section class="ar-timeline" id="ar-timeline">
+      <div class="ar-filter" role="toolbar" aria-label="사건 종류로 거르기" id="ar-filter"></div>
+      <ol class="ar-list" id="ar-list"></ol>
+    </section>
+
+    <!-- 3. 상봉의 흐름 -->
+    <section class="ar-reunion" id="ar-reunion">
+      <div class="ar-inner">
+        <p class="eyebrow">상봉은 남북관계를 따라 움직였습니다</p>
+        <h2 id="ar-reunion-title">대면 상봉은 2018년 8월이 마지막이었습니다.</h2>
+        <div class="ar-chart" id="ar-chart"></div>
+        <p class="source" id="ar-source"></p>
+        <a class="ar-next" href="families.html">이산가족의 이야기 보기 <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/armistice-data.js"></script>
+  <script src="js/armistice.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+
+</html>
