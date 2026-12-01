@@ -74,11 +74,11 @@
         measure.setAttribute('d', a.d);
         const len = measure.getTotalLength();
         a.at = t;
-        a.dur = Math.max(230, 90 + len / 6.5);   // 숫자를 키우면 빨라짐 (짧은 획도 최소 0.23초는 보이게)
-        t += a.dur + 40;           // 획 사이 붓을 떼는 멈춤
+        a.dur = Math.max(170, 65 + len / 10);   // 숫자를 키우면 빨라짐 (짧은 획도 최소 0.17초는 보이게)
+        t += a.dur + 30;           // 획 사이 붓을 떼는 멈춤
       } else {
         a.at = t - 60;
-        t += 80;                   // 글자 사이 멈춤
+        t += 60;                   // 글자 사이 멈춤
       }
     });
     measure.remove();
@@ -148,6 +148,20 @@
     if (started) return;
     started = true;
     north.classList.add('is-brushing');
+    // 38도선: 붓글씨 시작과 함께 긋기 시작해서, 타이핑이 끝나는 순간 오른쪽 끝에 닿도록
+    const typeEnd = typeStart + 120 + (frames.length - 1) * KEY_STEP;
+    const line = document.querySelector('.hero-line line');
+    const lineLabel = document.querySelector('.hero-line-label');
+    if (line && line.animate) {
+      line.style.animation = 'none';
+      line.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+        { duration: typeEnd - BRUSH_START, delay: BRUSH_START, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'both' });
+    }
+    if (lineLabel && lineLabel.animate) {
+      lineLabel.style.animation = 'none';
+      lineLabel.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 700, delay: typeEnd, easing: 'ease-out', fill: 'both' });
+    }
     brushAnims.forEach(a => {
       if (a.p) {
         // 획이 시작되기 전에는 숨겨 둠 (둥근 붓끝 때문에 출발점에 점이 미리 찍혀 보이던 문제)
