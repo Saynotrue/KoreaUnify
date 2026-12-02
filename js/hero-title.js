@@ -148,6 +148,8 @@
     if (started) return;
     started = true;
     north.classList.add('is-brushing');
+    // 다 쓰고 나면 SVG를 원래 글자(KP 붓글 글꼴)로 바꿔서 드래그·복사가 되게 함 (모양은 같아서 바뀌는 티가 안 남)
+    if (B) setTimeout(() => { north.textContent = northText; }, brushEnd + 560);
     // 38도선: 붓글씨 시작과 함께 긋기 시작해서, 타이핑이 끝나는 순간 오른쪽 끝에 닿도록
     const typeEnd = typeStart + 120 + (frames.length - 1) * KEY_STEP;
     const line = document.querySelector('.hero-line line');

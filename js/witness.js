@@ -22,7 +22,7 @@ window.WAR_WITNESS = {
     },
     {
       index: 2,
-      quote: '우리는 갈 준비가 되어 있지 않았습니다.<br>이건 그냥 갑자기 벌어진 일이었습니다.',
+      quote: '우리는 갈 준비가 되어 있지 않았습니다. 이건 그냥 갑자기 벌어진 일이었습니다.',
       original: 'We were not prepared to go. This was something that just happened.',
       translated: true,
       who: '미 육군 스미스 특수임무부대 참전용사',
@@ -30,8 +30,8 @@ window.WAR_WITNESS = {
     },
     {
       index: 3,
-      quote: '어머니, 저는 사람을 죽였습니다. … <br>아무리 적이지만 그들도 사람이라고 생각하니, <Br>더욱이 같은 언어와 같은 피를 나눈 동족이라고 생각하니 가슴이 답답하고 무겁습니다.',
-      who: '학도병 이우근, 포항여중 전투에서 전사한 뒤<br>수첩에서 발견된 부치지 못한 편지',
+      quote: '어머니, 저는 사람을 죽였습니다. … 아무리 적이지만 그들도 사람이라고 생각하니, 더욱이 같은 언어와 같은 피를 나눈 동족이라고 생각하니 가슴이 답답하고 무겁습니다.',
+      who: '학도병 이우근, 포항여중 전투에서 전사한 뒤 수첩에서 발견된 부치지 못한 편지',
       source: { title: '내 손안에 서울, 싸움터엔 죄인이 한 사람도 없네', url: 'https://mediahub.seoul.go.kr/archives/880965' }
     },
     {
@@ -54,7 +54,7 @@ window.WAR_WITNESS = {
     },
     {
       index: 7,
-      quote: '엄청난 수의 적군이 파도처럼 몰려왔고<br>조준할 필요도 없이 그냥 총을 쏴야만 했다.',
+      quote: '엄청난 수의 적군이 파도처럼 몰려왔고 조준할 필요도 없이 그냥 총을 쏴야만 했다.',
       who: '장진호 전투에 참전한 미 해병 (한국어 보도)',
       source: { title: '서울신문 월요인터뷰, 2026. 7. 6.', url: 'https://seoul.co.kr/news/plan/monday-interview/2026/07/06/20260706016001' }
     },
@@ -72,7 +72,7 @@ window.WAR_WITNESS = {
     },
     {
       index: 10,
-      quote: '우리가 마주한 것은 폐허가 된 도시였다.<br>곳곳에서 지뢰가 터지고 있었다.',
+      quote: '우리가 마주한 것은 폐허가 된 도시였다. 곳곳에서 지뢰가 터지고 있었다.',
       original: 'What we found was a city in ruins. Land mines were exploding here and there.',
       translated: true,
       who: '백선엽, 당시 국군 제1사단장',
@@ -80,7 +80,7 @@ window.WAR_WITNESS = {
     },
     {
       index: 11,
-      quote: '일진일퇴의 격전때문에 백마고지 능선에 걸친<br>시체가 마치 빨래를 널어놓은 것 같았다',
+      quote: '일진일퇴의 격전때문에 백마고지 능선에 걸친 시체가 마치 빨래를 널어놓은 것 같았다',
       who: '1952년 백마고지 전투에 참전한 국군 소대장',
       source: { title: '서울신문 2010. 4. 12., 27만발 포탄 비에 산등성이 하얗게 벗겨진 백마고지', url: 'https://m.seoul.co.kr/news/2010/04/12/20100412800058' }
     },
