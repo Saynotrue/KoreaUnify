@@ -12,16 +12,21 @@
   const svg = d3.select('#map');
   const statusEl = document.getElementById('map-status');
   const dateEl = document.getElementById('map-date');
-  // 범례의 '·중국군'을 따로 감싸 둠 (참전 단계부터만 보이게)
+  // 범례에 나중에 합류한 군대('·중국군', '·유엔군')는 따로 감싸 두고,
+  // 참전 단계부터 보이게 + 그 단계에서만 색으로 강조함
   const legendEl = document.querySelector('.legend');
+  const JOINS = [
+    { key: 'cn', text: '·중국군', at: STAGES.findIndex(st => st.label === '중국군 참전') },
+    { key: 'unj', text: '·유엔군', at: STAGES.findIndex(st => st.label === '서울 함락') }
+  ];
   if (legendEl) legendEl.querySelectorAll('li').forEach(li => {
     const sw = li.querySelector('.sw');
-    if (!sw || !li.textContent.includes('·중국군')) return;
+    const j = JOINS.find(j => li.textContent.includes(j.text));
+    if (!sw || !j) return;
     const label = document.createElement('span');   // 줄 안에서 글자가 한 덩어리로 붙어 있게 감쌈
-    label.innerHTML = li.textContent.trim().replace('·중국군', '<span class="cn">·중국군</span>');
+    label.innerHTML = li.textContent.trim().replace(j.text, `<span class="join ${j.key}">${j.text}</span>`);
     li.replaceChildren(sw, label);
   });
-  const CN_INDEX = STAGES.findIndex(st => st.label === '중국군 참전');
 
   let projection, camera, cityNodes;
   const layers = {};
@@ -141,8 +146,10 @@
     updateDate(s);
     updateTimeline(i);
     // 범례: 중국군 참전 단계부터 '·중국군'을 붙이고 빨간 글씨로 강조
-    legendEl?.classList.toggle('with-cn', CN_INDEX >= 0 && i >= CN_INDEX);
-    legendEl?.classList.toggle('cn-new', i === CN_INDEX);   // 참전 단계에서만 빨간 강조
+    JOINS.forEach(j => {
+      legendEl?.classList.toggle('with-' + j.key, j.at >= 0 && i >= j.at);
+      legendEl?.classList.toggle(j.key + '-new', i === j.at);   // 참전 단계에서만 강조
+    });
     document.querySelectorAll('.step').forEach(el => el.classList.toggle('active', +el.dataset.index === i));
 
     // 1) 전선 변형
